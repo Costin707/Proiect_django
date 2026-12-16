@@ -1,0 +1,34 @@
+{% extends 'aplicatie_Magazin_Suplimente/baza.html' %}
+{% load static %}
+
+{% block titlu %}Acasă - NutriPower Supplements{% endblock %}
+
+{% block continut %}
+    <section id="prezentare">
+        <h2>Magazin de suplimente</h2>
+        <p>
+            Magazinul nostru comercializează suplimente alimentare
+            pentru sport, fitness și un stil de viață sănătos.
+        </p>
+        <img src="{% static 'aplicatie_Magazin_Suplimente/imagini/banner_suplimente.jpg' %}" alt="Suplimente sportive" width="400">
+    </section>
+
+    <section id="categorii-populare">
+        <h2>Categorii populare de suplimente</h2>
+        <ul>
+            <li>Proteine din zer și izolat proteic</li>
+            <li>Creatină monohidrată și pre-workout</li>
+            <li>Vitamine, minerale și acizi grași Omega-3</li>
+        </ul>
+    </section>
+
+    <section id="orar-livrare">
+        <h2>Program de funcționare și livrare</h2>
+        <p>Luni – Vineri: 09:00 – 19:00 | Sâmbătă: 10:00 – 15:00</p>
+        <p>Livrare rapidă prin curier în 24-48 de ore oriunde în țară.</p>
+    </section>
+
+    {% if mesaj_permisiune %}
+        <p><strong>{{ mesaj_permisiune }}</strong></p>
+    {% endif %}
+{% endblock %}

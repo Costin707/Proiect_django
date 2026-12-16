@@ -1,0 +1,73 @@
+{% extends 'aplicatie_Magazin_Suplimente/baza.html' %}
+
+{% block titlu %}Jurnal Accesări (/log) - NutriPower Supplements{% endblock %}
+
+{% block continut %}
+    <h2>Jurnal Accesări (/log)</h2>
+
+    {% if eroare_critica %}
+        <p style="color: red; font-weight: bold;">{{ eroare_critica }}</p>
+    {% else %}
+        <section>
+            <h2>Parametri</h2>
+            <p>Număr parametri primiți: <strong>{{ nr_parametri }}</strong></p>
+            <p>Numele parametrilor: {{ lista_nume_str }}</p>
+        </section>
+
+        <section>
+            <h2>Lista accesărilor</h2>
+            {% if eroare_tabel %}
+                <p>{{ eroare_tabel }}</p>
+            {% elif este_tabel %}
+                <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%;">
+                    <thead>
+                        <tr>
+                            {% for col in coloane %}
+                                <th>{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rand in randuri_tabel %}
+                            <tr>
+                                {% for celula in rand %}
+                                    <td>{{ celula }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                {% for item in accesari_de_afisat %}
+                    <pre>{{ item }}</pre>
+                {% endfor %}
+            {% endif %}
+
+            {% if mesaj_eroare %}
+                <p>{{ mesaj_eroare }}</p>
+            {% endif %}
+        </section>
+
+        {% if accesari_param == 'nr' %}
+        <section>
+            <h2>Număr total accesări</h2>
+            <p>Numărul de accesări de la pornirea serverului: <strong>{{ total_accesari }}</strong></p>
+        </section>
+        {% elif accesari_param == 'detalii' %}
+        <section>
+            <h2>Detalii dată și oră accesări</h2>
+            <ul>
+                {% for linie in detalii_data_ora %}
+                    <li>{{ linie }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <section>
+            <h2>Statistici accesări pagini</h2>
+            <p>Pagina cel mai puțin accesată: <strong>{{ pagina_min }}</strong> ({{ nr_min }} accesări)</p>
+            <p>Pagina cel mai mult accesată: <strong>{{ pagina_max }}</strong> ({{ nr_max }} accesări)</p>
+        </section>
+    {% endif %}
+{% endblock %}

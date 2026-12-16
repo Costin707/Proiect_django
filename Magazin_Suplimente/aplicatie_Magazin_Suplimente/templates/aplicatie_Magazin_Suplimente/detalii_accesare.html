@@ -1,0 +1,15 @@
+{% extends 'aplicatie_Magazin_Suplimente/baza.html' %}
+
+{% block titlu %}Detalii Accesare #{{ id_cautat }} - NutriPower Supplements{% endblock %}
+
+{% block continut %}
+    <section>
+        {% if accesare_gasita %}
+            <h2>Detalii Accesare #{{ id_cautat }}</h2>
+            <pre>{{ accesare_gasita }}</pre>
+        {% else %}
+            <h2>Accesare inexistentă</h2>
+            <p>Nu există nicio accesare cu ID-ul {{ id_cautat }}.</p>
+        {% endif %}
+    </section>
+{% endblock %}

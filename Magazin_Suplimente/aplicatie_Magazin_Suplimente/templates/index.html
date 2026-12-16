@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Magazin Suplimente - Verificare Permisiuni</title>
+</head>
+<body>
+    <h1>Magazin Suplimente</h1>
+
+    {% if mesaj_permisiune %}
+        <div style="padding: 12px; margin: 15px 0; border: 1px solid #2a9d8f; background-color: #e9f5f3; color: #1d3557; border-radius: 6px;">
+            <strong>Status permisiuni:</strong> {{ mesaj_permisiune }}
+        </div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends 'aplicatie_Magazin_Suplimente/baza.html' %}
+
+{% block titlu %}Informații despre server - NutriPower Supplements{% endblock %}
+
+{% block continut %}
+    <section>
+        <h2>Informații despre server</h2>
+        <p>{{ data_romana }}</p>
+        <p>{{ ora }}</p>
+    </section>
+
+    {% if valoare_afisata %}
+    <section>
+        <h2>{{ titlu_sectiune }}</h2>
+        <p>{{ valoare_afisata }}</p>
+    </section>
+    {% endif %}
+{% endblock %}
